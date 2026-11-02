@@ -1,14 +1,18 @@
 inputs = [1.7, 5.6, 7.2, 1.2] #Made up numbers for testing
 
-weights1 = [3.2, 5.8, 2.4, 5.6]
-weights2 = [0.2, -8.3, 0.7, 1.6]
-weights3 = [4.4, 9.2, 1.3, 3.7]
 
-bias1 = 3
-bias2 = 1
-bias3 = 0.5
+weights = [[3.2, 5.8, 2.4, 5.6],
+           [0.2, -8.3, 0.7, 1.6],
+           [4.4, 9.2, 1.3, 3.7]]
 
-output = [((inputs[0] * weights1[0]) + (inputs[1] * weights1[1]) + (inputs[2] * weights1[2]) + (inputs[3] * weights1[3]) + bias1),
-          ((inputs[0] * weights2[0]) + (inputs[1] * weights2[1]) + (inputs[2] * weights2[2]) + (inputs[3] * weights2[3]) + bias2),
-          ((inputs[0] * weights3[0]) + (inputs[1] * weights3[1]) + (inputs[2] * weights3[2]) + (inputs[3] * weights3[3]) + bias3)] #Each neuron containing the sum of the multiplication of the inputs with their respective weights and the bias
-print(output)
+biases = [3, 1, 0.5]
+
+layer_outputs = [] #Output of current layer
+for neuron_weights, neuron_bias in zip(weights, biases): #note to self: zip combines two lists element-wise zip([1, 3, 5], [2, 4, 6]) = [1,2], [3,4], [5,6]
+    neuron_output = 0 #Output of give neuron
+    for neuron_input, weight in zip(inputs, neuron_weights):
+        neuron_output += neuron_input * weight
+    neuron_output += neuron_bias
+    layer_outputs.append(neuron_output)
+    
+print(layer_outputs)
