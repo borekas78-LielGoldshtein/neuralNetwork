@@ -1,27 +1,27 @@
 '''
 Make sure to run "pip install -r requirements.txt" to download the required modules
 '''
-
 import numpy as np
-inputs = [[1.7, 5.6, 7.2, 1.2],     #Made up numbers for testing
-          [2.5, 6.2, 0.7, 3.4],
-          [3.2, 5.7, 2.3, 4.7]]     #Shape -> (4,3)
 
-weights = [[3.2, 5.8, 2.4, 5.6],
-           [0.2, -8.3, 0.7, 1.6],
-           [4.4, 9.2, 1.3, 3.7]]    #Shape -> (4,3)
+WEIGHT_INIT_SCALE = 0.2 #Keep weights between 1 and -1
 
-biases = [3, 1, 0.5]
+X = [[-1.7, 2.6, 1.2, -0.2],     #Made up numbers for testing
+    [2.5, 3.2, -0.7, 0.4],
+    [3.2, -1.7, 2.3, 0.7]]
 
-output = np.dot(inputs, np.array(weights).T) + biases #.T is to perform a transpose on the matrix
-                                                      
-'''
-To do a dot function between two matrices the first index of the shape needs to match the second index of the other, transpose flips the indexes so the weights' (4,3) gets turned into (3,4)
-Example of a transpose: [1, 2, 3]      [1, 4]
-                        [4, 5, 6]  ==> [2, 5]
-                                       [3, 6]
-Changing the order of inputs and weights worked previously because inputs was a vector with a shape of (1, 4) instead of a matrix,
-and so when we tried to do a dot function of the weights (4, 3) against the input (1, 4), the first index of the weights shape matched the second index of the inputs shape
-'''
+class Layer_Dense:
+    def __init__(self, n_inputs, n_neurons): #n_inputs being the number of inputs and n_neurons being the amount of neurons in a layer
+        self.weights = WEIGHT_INIT_SCALE * np.random.randn(n_inputs, n_neurons) #np.random.randn - makes an array of random numbers with the parameters being rows and columns.
+        self.biases = np.zeros((1, n_neurons)) #np.zeros - creates an array of zeros with the parameter being a shape so it needs to be in it's own parentheses
+        pass
+    def forward(self, inputs):
+        self.output = np.dot(inputs, self.weights) + self.biases
+        pass
+    
+layer1 = Layer_Dense(4,5) #4 being the number of inputs (as seen in X), 5 being the number of neurons (can be any number)
+layer2 = Layer_Dense(5,2) #The input in a layer must match the number of neurons in the previous layer, in the last layer the number of neurons will act as the output
 
-print(output)
+layer1.forward(X)
+#print(layer1.output) #The size of the batch determines the size of the output
+layer2.forward(layer1.output)
+print(layer2.output)
