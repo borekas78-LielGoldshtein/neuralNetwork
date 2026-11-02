@@ -12,7 +12,7 @@ X = [[-1.7, 2.6, 1.2, -0.2],     #Made up numbers for testing
 class Layer_Dense:
     def __init__(self, n_inputs, n_neurons): #n_inputs being the number of inputs and n_neurons being the amount of neurons in a layer
         self.weights = WEIGHT_INIT_SCALE * np.random.randn(n_inputs, n_neurons) #np.random.randn - makes an array of random numbers with the parameters being rows and columns.
-        self.biases = np.zeros((1, n_neurons)) #np.zeros - creates an array of zeros with the parameter being a shape so it needs to be in it's own parentheses
+        self.biases = np.zeros((1, n_neurons)) #np.zeros - creates an array of zeros with the parameter being a shape so it needs to be in its own parentheses
         pass
     def forward(self, inputs):
         self.output = np.dot(inputs, self.weights) + self.biases
