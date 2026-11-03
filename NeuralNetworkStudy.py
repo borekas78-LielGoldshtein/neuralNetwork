@@ -5,11 +5,21 @@ import numpy as np
 
 WEIGHT_INIT_SCALE = 0.2 #Keep weights between 1 and -1
 
-X = [[-1.7, 2.6, 1.2, -0.2],     #Made up numbers for testing
-    [2.5, 3.2, -0.7, 0.4],
-    [3.2, -1.7, 2.3, 0.7]]
+def createData(points, classes):
+    X = np.zeros((points * classes, 2))
+    y= np.zeros(points * classes, dtype= 'uint8') #dtype= 'uint8' makes the data type an unsigned int with one byte of memory
+    for classNumber in range(classes):
+        ix = range(points * classNumber, points * (classNumber + 1))
+        r = np.linspace(0.0, 1, points)
+        t = np.linspace(classNumber * 4, (classNumber + 1) * 4, points) + np.random.randn(points) * 0.2
+        X[ix] = np.c_[r * np.sin(t * 2.5), r * np.cos(t * 2.5)]
+        y[ix] = classNumber
+    return X, y
 
-class Layer_Dense:
+
+X, y = createData(100, 3) #100 points spread in a spiral divided into 3 sections, all plotted on a graph
+
+class LayerDense:
     def __init__(self, n_inputs, n_neurons): #n_inputs being the number of inputs and n_neurons being the amount of neurons in a layer
         self.weights = WEIGHT_INIT_SCALE * np.random.randn(n_inputs, n_neurons) #np.random.randn - makes an array of random numbers with the parameters being rows and columns.
         self.biases = np.zeros((1, n_neurons)) #np.zeros - creates an array of zeros with the parameter being a shape so it needs to be in its own parentheses
@@ -17,11 +27,15 @@ class Layer_Dense:
     def forward(self, inputs):
         self.output = np.dot(inputs, self.weights) + self.biases
         pass
-    
-layer1 = Layer_Dense(4,5) #4 being the number of inputs (as seen in X), 5 being the number of neurons (can be any number)
-layer2 = Layer_Dense(5,2) #The input in a layer must match the number of neurons in the previous layer, in the last layer the number of neurons will act as the output
+
+class ActivationReLU:
+    def forward(self, inputs):
+        self.output = np.maximum(0, inputs)
+
+
+layer1 = LayerDense(2,5) #2 because our created data has two parameters (horizontal and vertical positions on a graph)
+activation1 = ActivationReLU()
 
 layer1.forward(X)
-#print(layer1.output) #The size of the batch determines the size of the output
-layer2.forward(layer1.output)
-print(layer2.output)
+activation1.forward(layer1.output)
+print(activation1.output)
