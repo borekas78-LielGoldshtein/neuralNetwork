@@ -2,6 +2,7 @@
 Make sure to run "pip install -r requirements.txt" to download the required modules
 '''
 import numpy as np
+import math
 
 WEIGHT_INIT_SCALE = 0.2 #Keep weights between 1 and -1
 
@@ -17,7 +18,6 @@ def createData(points, classes):
     return X, y
 
 
-X, y = createData(100, 3) #100 points spread in a spiral divided into 3 sections, all plotted on a graph
 
 class LayerDense:
     def __init__(self, n_inputs, n_neurons): #n_inputs being the number of inputs and n_neurons being the amount of neurons in a layer
@@ -32,10 +32,25 @@ class ActivationReLU:
     def forward(self, inputs):
         self.output = np.maximum(0, inputs)
 
+class ActivationSoftmax:
+    def forward(self, inputs):
+        exp_values = np.exp(inputs - np.max(inputs, axis=1, keepdims=True))
+        probabilities = exp_values / np.sum(exp_values, axis=1, keepdims=True)
+        self.output = probabilities
 
-layer1 = LayerDense(2,5) #2 because our created data has two parameters (horizontal and vertical positions on a graph)
+
+X, y = createData(100, 3) #100 points spread in a spiral divided into 3 sections, all plotted on a graph
+
+dense1 = LayerDense(2,3) #2 because our created data has two parameters (horizontal and vertical positions on a graph)
 activation1 = ActivationReLU()
 
-layer1.forward(X)
-activation1.forward(layer1.output)
-print(activation1.output)
+dense2 = LayerDense(3, 3)
+activation2 = ActivationSoftmax()
+
+dense1.forward(X)
+activation1.forward(dense1.output)
+
+dense2.forward(activation1.output)
+activation2.forward(dense2.output)
+
+print(activation2.output[:5])
