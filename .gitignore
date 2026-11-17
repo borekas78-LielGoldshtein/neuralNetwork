@@ -114,3 +114,16 @@ conanbuildinfo.*
 *~
 .DS_Store
 Thumbs.db
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.ipch
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+x64/
+x86/
+Debug/
+Release/
