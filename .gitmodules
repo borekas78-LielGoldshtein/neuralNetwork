@@ -1,0 +1,3 @@
+[submodule "cppPort/Neural/external/NumCpp"]
+	path = cppPort/Neural/external/NumCpp
+	url = https://github.com/dpilger26/NumCpp.git
