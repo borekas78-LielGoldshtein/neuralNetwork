@@ -2,6 +2,8 @@
 Make sure to run "pip install -r requirements.txt" to download the required modules
 '''
 import numpy as np
+import matplotlib.pyplot as plt
+
 
 
 #Scale down initial weights
@@ -104,3 +106,19 @@ print(activation2.output[:5])
 loss = lossFunction.calculateLoss(activation2.output, y)
 
 print(f"Loss: {loss}")
+
+#Gets the max output along the first axis
+predictions = np.argmax(activation2.output, axis=1)
+
+#Convert one-hot encoded
+if len(y.shape) == 2:
+    y = np.argmax(y, axis=1)
+
+#Avarage of correct predictions
+accuracy = np.mean(predictions == y)
+
+print(f"Accuracy: {accuracy}")
+
+#Show dataset
+#plt.scatter(X[:, 0], X[:, 1], c=y, cmap='brg')
+#plt.show()
