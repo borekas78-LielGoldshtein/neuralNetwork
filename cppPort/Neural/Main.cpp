@@ -5,7 +5,7 @@
 #include <iostream>
 #include <string>
 #include <tuple>
-#include "NumCpp.hpp"
+#include "NumCpp.hpp"  // IWYU pragma: keep
 
 //Scale down initial weights
 const double WEIGHT_INIT_SCALE = 0.2;

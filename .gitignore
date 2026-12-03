@@ -127,3 +127,7 @@ x64/
 x86/
 Debug/
 Release/
+# Zed
+.clang-format
+.clangd
+pyrightconfig.json
